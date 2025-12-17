@@ -35,13 +35,14 @@ export const useTypingEngine = (settings = {}) => {
     const [errors, setErrors] = useState({}); // Map of index -> boolean (true if error occurred there)
     const [startTime, setStartTime] = useState(null);
     const [wpm, setWpm] = useState(0);
-    const [accuracy, setAccuracy] = useState(100);
+    const [accuracy, setAccuracy] = useState(null);
     const [totalKeystrokes, setTotalKeystrokes] = useState(0);
-    const [errorCount, setErrorCount] = useState(0); // Total errors across all sessions
+    const [lessonErrorCount, setLessonErrorCount] = useState(0); // Errors in current lesson only
     const [lastPressedKey, setLastPressedKey] = useState(null);
 
     // New state to track completed chars from previous rounds
     const [historyTypedChars, setHistoryTypedChars] = useState(0);
+    const [totalDuration, setTotalDuration] = useState(0); // Track accumulated time from previous lessons
 
     const reset = useCallback(() => {
         // Initial load
@@ -60,11 +61,12 @@ export const useTypingEngine = (settings = {}) => {
         setErrors({});
         setStartTime(null);
         setWpm(0);
-        setAccuracy(100);
+        setAccuracy(null);
         setTotalKeystrokes(0);
-        setErrorCount(0);
+        setLessonErrorCount(0);
         setLastPressedKey(null);
         setHistoryTypedChars(0);
+        setTotalDuration(0);
     }, [settings]);
 
     // Initialize on mount
@@ -103,6 +105,13 @@ export const useTypingEngine = (settings = {}) => {
                 // Text completed!
                 setHistoryTypedChars(prev => prev + text.length);
 
+                // Add current lesson time to total duration and pause timer
+                const now = Date.now();
+                const start = startTime || now;
+                const durationSoFar = now - start;
+                setTotalDuration(prev => prev + durationSoFar);
+                setStartTime(null);
+
                 // Async Text Generation logic would need to be handled carefully in a real app to avoid "flashing"
                 // For now, we will reset to "Loading..." or similar if AI is taking time, 
                 // but since this is synchronous logic structure, let's make a quick async handler wrapper OR
@@ -124,47 +133,50 @@ export const useTypingEngine = (settings = {}) => {
 
                 setCursor(0);
                 setErrors({});
+                setLessonErrorCount(0); // Reset errors for next lesson
             }
 
             const totalCorrect = historyTypedChars + newCursor;
-            const timeElapsedMin = (now - start) / 60000;
+
+            // Calculate total time: previous lessons duration + current lesson duration
+            const currentLessonDuration = startTime ? (now - startTime) : 0;
+            const totalTimeMs = totalDuration + currentLessonDuration;
+            const timeElapsedMin = totalTimeMs / 60000;
+
             const currentWpm = Math.round((totalCorrect / 5) / timeElapsedMin);
             if (isFinite(currentWpm) && currentWpm > 0) {
                 setWpm(currentWpm);
             }
 
-            const currentAccuracy = Math.round(((totalCorrect - errorCount) / totalCorrect) * 100);
-            setAccuracy(Math.max(0, currentAccuracy));
+            // Per-lesson Accuracy Calculation
+            const currentLessonTotal = newCursor + lessonErrorCount;
+            const currentAccuracy = Math.round((newCursor / currentLessonTotal) * 100);
+            if (isFinite(currentAccuracy)) {
+                setAccuracy(Math.max(0, currentAccuracy));
+            }
+
 
         } else {
             // Incorrect logic remains mostly same, just updating accuracy denominator
             if (!errors[cursor]) {
-                const newErrorCount = errorCount + 1;
-                setErrorCount(newErrorCount);
+                const newErrorCount = lessonErrorCount + 1;
+                setLessonErrorCount(newErrorCount);
                 setErrors(prev => ({ ...prev, [cursor]: true }));
 
                 // Record mistake for AI
                 mistakeTracker.recordMistake(targetChar);
 
-                const totalCorrectSoFar = historyTypedChars + cursor; // cursor didn't move
-                // Accuracy denominator usually is total attempts or total intended chars? 
-                // Standard formula: (Total Entries - Total Errors) / Total Entries * 100
-                // Here we use (Character Length - Errors) / Character Length roughly? 
-                // Let's stick to user's implementation flow: (CorrectChars - Errors) / CorrectChars ?
-                // Previous: (cursor - newErrorCount) / cursor
+                // Per-lesson Accuracy Calculation
+                // correct chars so far is 'cursor' (since we haven't advanced)
+                const currentLessonTotal = cursor + newErrorCount;
+                const currentAccuracy = Math.round((cursor / currentLessonTotal) * 100);
 
-                let denom = totalCorrectSoFar;
-                if (denom === 0) denom = 1; // avoid /0
-
-                // This formula is a bit harsh if 'cursor' is small.
-                // Better: (Total Keystrokes - Errors) / Total Keystrokes?
-                // Let's try to maintain consistency with previous logic which was relative to "progress".
-
-                const currentAccuracy = Math.round(((denom - newErrorCount) / denom) * 100);
-                setAccuracy(Math.max(0, currentAccuracy));
+                if (isFinite(currentAccuracy)) {
+                    setAccuracy(Math.max(0, currentAccuracy));
+                }
             }
         }
-    }, [cursor, text, startTime, errors, errorCount, historyTypedChars, settings]);
+    }, [cursor, text, startTime, errors, lessonErrorCount, historyTypedChars, settings, totalDuration]);
 
     // Removed useEffect for WPM/Accuracy to avoid set-state-in-effect warning
 

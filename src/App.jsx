@@ -25,7 +25,8 @@ function App() {
         custom: false
       },
       customKeys: [],
-      wordCount: 25
+      wordCount: 25,
+      showFingerGuides: false
     };
 
     if (saved) {
@@ -134,8 +135,8 @@ function App() {
           fontSize: '1.2rem'
         }}>
           <div>WPM: <span style={{ color: 'var(--accent-color)' }}>{wpm}</span></div>
-          <div>Accuracy: <span style={{ color: 'var(--success-color)' }}>{accuracy}%</span></div>
-          <div>Score: <span style={{ color: 'var(--accent-color)' }}>{Math.round((wpm * accuracy) / 10)}</span></div>
+          <div>Accuracy: <span style={{ color: accuracy === null ? 'var(--text-secondary)' : `hsl(${Math.max(0, (accuracy - 60) * 3)}, 100%, 50%)` }}>{accuracy === null ? '-' : accuracy + '%'}</span></div>
+          <div>Score: <span style={{ color: 'var(--accent-color)' }}>{accuracy === null ? 0 : Math.round((wpm * accuracy) / 10)}</span></div>
         </div>
 
         <div style={{
@@ -144,7 +145,7 @@ function App() {
           borderRadius: '1rem',
           boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
           width: '100%',
-          maxWidth: '800px',
+          maxWidth: '1300px',
           minHeight: '200px',
           display: 'flex',
           alignItems: 'center',
@@ -159,7 +160,11 @@ function App() {
           />
         </div>
 
-        <VirtualKeyboard activeKey={text[cursor]} pressedKey={lastPressedKey} />
+        <VirtualKeyboard
+          activeKey={text[cursor]}
+          pressedKey={lastPressedKey}
+          showFingerGuides={settings.showFingerGuides}
+        />
       </main>
 
       <footer style={{ marginTop: 'auto', padding: '2rem 0', textAlign: 'center', color: 'var(--text-secondary)', fontSize: '0.875rem' }}>

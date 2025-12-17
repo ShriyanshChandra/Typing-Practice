@@ -1,9 +1,17 @@
-const WORDS = [
+const SHORT_WORDS = [
     "the", "be", "to", "of", "and", "a", "in", "that", "have", "it",
     "for", "not", "on", "with", "he", "as", "you", "do", "at", "this",
     "but", "his", "by", "from", "they", "we", "say", "her", "she", "or",
     "an", "will", "my", "one", "all", "would", "there", "their", "what",
     "so", "up", "out", "if", "about", "who", "get", "which", "go", "me"
+];
+
+const LONG_WORDS = [
+    "different", "practice", "example", "question", "important", "together",
+    "something", "possible", "control", "problem", "knowledge", "language",
+    "business", "computer", "learning", "experience", "building", "development",
+    "following", "understand", "consider", "education", "information", "community",
+    "necessary", "structure", "variable", "function", "keyboard", "challenge"
 ];
 
 const PUNCTUATION = [".", ",", "!", "?", ";", ":", "-", '"', "'", "(", ")"];
@@ -62,27 +70,66 @@ export const generateText = (wordCount = 25, settings = {}) => {
     // If allowedChars is very restrictive (e.g. just "a"), filtering WORDS might yield nothing.
     // In that case, we should generate random strings from allowedChars.
 
-    let validWords = filterWords(WORDS, allowedChars);
-    const useRandomStrings = validWords.length < 5; // Threshold for falling back to random generation
+    let validShortWords = filterWords(SHORT_WORDS, allowedChars);
+    let validLongWords = filterWords(LONG_WORDS, allowedChars);
+    const totalValidWords = validShortWords.length + validLongWords.length;
+    const useRandomStrings = totalValidWords < 5; // Threshold for falling back to random generation
 
     let text = "";
     let count = 0;
     // Ensure we generate 'wordCount' words
     const targetCount = typeof wordCount === 'number' ? wordCount : 25;
+    const wordCounts = {};
 
     while (count < targetCount) {
         let word;
+        let attempts = 0;
+        const maxAttempts = 20; // Safety break to prevent infinite loops if pool is small
 
-        if (useRandomStrings) {
-            // Generate a random "word" from allowed chars
-            const wordLength = Math.floor(Math.random() * 5) + 3;
-            word = "";
-            for (let i = 0; i < wordLength; i++) {
-                word += allowedChars[Math.floor(Math.random() * allowedChars.length)];
+        // Try to find a word that hasn't been used too much
+        while (attempts < maxAttempts) {
+            attempts++;
+
+            if (useRandomStrings) {
+                // Generate a random "word" from allowed chars
+                const wordLength = Math.floor(Math.random() * 5) + 3;
+                word = "";
+                for (let i = 0; i < wordLength; i++) {
+                    word += allowedChars[Math.floor(Math.random() * allowedChars.length)];
+                }
+            } else {
+                // Selection logic: 25% chance for long word, 75% for short
+                // But ensure we actually possess words in that category
+                const wantLong = Math.random() < 0.25;
+                let pool = [];
+
+                if (wantLong && validLongWords.length > 0) {
+                    pool = validLongWords;
+                } else if (validShortWords.length > 0) {
+                    pool = validShortWords;
+                } else if (validLongWords.length > 0) {
+                    pool = validLongWords;
+                }
+
+                if (pool.length > 0) {
+                    word = pool[Math.floor(Math.random() * pool.length)];
+                } else {
+                    // Disaster fallback (should be covered by useRandomStrings but strictly safe)
+                    word = "the";
+                }
             }
-        } else {
-            word = validWords[Math.floor(Math.random() * validWords.length)];
+
+            const currentCount = wordCounts[word] || 0;
+            // Allow if used less than 2 times
+            if (currentCount < 2) break;
+            // Rarely allow a 3rd time (10% chance)
+            if (currentCount === 2 && Math.random() < 0.1) break;
+
+            // If we reached here, we try again to find a different word
         }
+
+        // Track usage
+        wordCounts[word] = (wordCounts[word] || 0) + 1;
 
         // Modifiers
         if (keys.capitalize && Math.random() > 0.7) {

@@ -8,7 +8,34 @@ const KEYS = [
     ['Space']
 ];
 
-const VirtualKeyboard = ({ activeKey, pressedKey, isInteractive = false, selectedKeys = [], onKeyToggle }) => {
+const VirtualKeyboard = ({ activeKey, pressedKey, isInteractive = false, selectedKeys = [], onKeyToggle, showFingerGuides = false }) => {
+
+    // Finger mapping for coloring
+    const getFingerColor = (key) => {
+        if (!key) return 'transparent';
+        const k = key.toLowerCase();
+
+        // Left Pinky
+        if (['1', 'q', 'a', 'z', '`'].includes(k)) return 'var(--finger-pinky)';
+        // Left Ring
+        if (['2', 'w', 's', 'x'].includes(k)) return 'var(--finger-ring)';
+        // Left Middle
+        if (['3', 'e', 'd', 'c'].includes(k)) return 'var(--finger-middle)';
+        // Left Index
+        if (['4', '5', 'r', 't', 'f', 'g', 'v', 'b'].includes(k)) return 'var(--finger-index-left)';
+
+        // Right Index
+        if (['6', '7', 'y', 'u', 'h', 'j', 'n', 'm'].includes(k)) return 'var(--finger-index-right)';
+        // Right Middle
+        if (['8', 'i', 'k', ','].includes(k)) return 'var(--finger-middle)';
+        // Right Ring
+        if (['9', 'o', 'l', '.'].includes(k)) return 'var(--finger-ring)';
+        // Right Pinky
+        if (['0', '-', '=', 'p', '[', ']', '\\', ';', "'", '/', 'backspace', 'enter', 'shift'].includes(k)) return 'var(--finger-pinky)';
+
+        return 'transparent';
+    };
+
     const isKeyActive = (keyLabel) => {
         if (isInteractive) return false; // In interactive mode, we don't show typing progress
         if (!activeKey) return false;
@@ -83,6 +110,10 @@ const VirtualKeyboard = ({ activeKey, pressedKey, isInteractive = false, selecte
                         const isSpecial = ['Shift', 'CapsLock', 'Tab', 'Enter', 'Backspace', 'Space'].includes(keyLabel);
                         const clickable = isInteractive && !isSpecial;
 
+                        // Finger Guide Color
+                        const fingerColor = showFingerGuides && !isSpecial && keyLabel !== 'Space' ? getFingerColor(keyLabel) : 'transparent';
+
+
                         return (
                             <div
                                 key={keyIndex}
@@ -101,6 +132,7 @@ const VirtualKeyboard = ({ activeKey, pressedKey, isInteractive = false, selecte
                                     transition: 'all 0.1s ease',
                                     boxShadow: active || pressed || selected ? '0 0 10px var(--key-active-bg)' : 'none',
                                     border: (active || selected) ? '2px solid var(--key-active-bg)' : '1px solid transparent',
+                                    borderBottom: (showFingerGuides && !isSpecial && keyLabel !== 'Space') ? `4px solid ${fingerColor}` : ((active || selected) ? '2px solid var(--key-active-bg)' : '1px solid transparent'),
                                     cursor: clickable ? 'pointer' : 'default',
                                     opacity: (isInteractive && isSpecial) ? 0.5 : 1
                                 }}
@@ -122,7 +154,8 @@ VirtualKeyboard.propTypes = {
     pressedKey: PropTypes.string,
     isInteractive: PropTypes.bool,
     selectedKeys: PropTypes.array,
-    onKeyToggle: PropTypes.func
+    onKeyToggle: PropTypes.func,
+    showFingerGuides: PropTypes.bool
 };
 
 export default VirtualKeyboard;
