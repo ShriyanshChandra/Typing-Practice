@@ -1,0 +1,95 @@
+:root {
+  --bg-color: #18181b;
+  /* Zinc 900 */
+  --surface-color: #27272a;
+  /* Zinc 800 */
+  --text-primary: #f4f4f5;
+  /* Zinc 100 */
+  --text-secondary: #a1a1aa;
+  /* Zinc 400 */
+  --accent-color: #fbbf24;
+  /* Amber 400 */
+  --error-color: #ef4444;
+  /* Red 500 */
+  --success-color: #22c55e;
+  /* Green 500 */
+  --key-bg: #27272a;
+  /* Zinc 800 */
+  --key-active-bg: #a855f7;
+  /* Purple 500 */
+  --key-text: #f4f4f5;
+  /* Zinc 100 */
+  --font-mono: 'Roboto Mono', monospace;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+.settings-btn {
+  background: var(--surface-color);
+  color: var(--text-secondary);
+  border: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.settings-btn:hover {
+  color: var(--text-primary);
+  /* background: var(--bg-color); Removed to prevent darkening in dark mode */
+  box-shadow: 0 0 8px var(--accent-color);
+  /* Add glow effect for "lighting up" */
+  border: 1px solid var(--accent-color);
+}
