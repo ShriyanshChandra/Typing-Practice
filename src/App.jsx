@@ -53,7 +53,15 @@ function App() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   const { text, cursor, errors, wpm, accuracy, lastPressedKey, reset, handleKeyPress } = useTypingEngine(settings);
-  const [currentTheme, setCurrentTheme] = useState('neon');
+  const [currentTheme, setCurrentTheme] = useState(() => {
+    const saved = localStorage.getItem('typing_theme');
+    return saved || 'neon';
+  });
+
+  // Save theme to localStorage when it changes
+  useEffect(() => {
+    localStorage.setItem('typing_theme', currentTheme);
+  }, [currentTheme]);
 
   useEffect(() => {
     const theme = themes[currentTheme];
@@ -61,6 +69,21 @@ function App() {
       Object.entries(theme.colors).forEach(([key, value]) => {
         document.documentElement.style.setProperty(key, value);
       });
+
+      // Apply background image if it exists
+      if (theme.backgroundImage) {
+        document.body.style.backgroundImage = theme.backgroundImage;
+        document.body.style.backgroundSize = 'cover';
+        document.body.style.backgroundPosition = 'center';
+        document.body.style.backgroundRepeat = 'no-repeat';
+        document.body.style.backgroundAttachment = 'fixed';
+      } else {
+        document.body.style.backgroundImage = '';
+        document.body.style.backgroundSize = '';
+        document.body.style.backgroundPosition = '';
+        document.body.style.backgroundRepeat = '';
+        document.body.style.backgroundAttachment = '';
+      }
     }
   }, [currentTheme]);
 

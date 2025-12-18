@@ -1,0 +1,77 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="beachSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9"/> <!-- Sky 500 -->
+      <stop offset="50%" stop-color="#38bdf8"/> <!-- Sky 400 -->
+      <stop offset="100%" stop-color="#fffbeb"/> <!-- Amber 50 - horizon -->
+    </linearGradient>
+    
+    <linearGradient id="ocean" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9"/> <!-- Ocean blue -->
+      <stop offset="100%" stop-color="#06b6d4"/> <!-- Cyan 500 -->
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1920" height="1080" fill="url(#beachSky)"/>
+
+  <!-- Sun -->
+  <circle cx="1600" cy="200" r="80" fill="#fbbf24" opacity="0.8"/>
+  <circle cx="1600" cy="200" r="100" fill="#fbbf24" opacity="0.3"/>
+
+  <!-- Ocean Horizon -->
+  <path d="M0,500 Q480,480 960,500 T1920,500 V700 H0 Z" fill="url(#ocean)" opacity="0.8"/>
+
+  <!-- Ocean Waves (Multiple Layers) -->
+  <g opacity="0.6">
+    <path d="M0,550 Q240,540 480,550 T960,550 T1440,550 T1920,550 V700 H0 Z" fill="#0ea5e9"/>
+    <path d="M0,600 Q320,590 640,600 T1280,600 T1920,600 V700 H0 Z" fill="#3b82f6"/>
+  </g>
+
+  <!-- Beach Sand -->
+  <path d="M0,700 Q960,650 1920,700 V1080 H0 Z" fill="#fef3c7"/>
+  <path d="M0,750 Q960,720 1920,750 V1080 H0 Z" fill="#e6dbac"/>
+
+  <!-- Palm Tree Left Side -->
+  <g fill="#92400e">
+    <!-- Trunk -->
+    <path d="M100,1080 L100,700 Q105,680 110,700 L110,1080 Z"/>
+    <ellipse cx="105" cy="720" rx="8" ry="4"/>
+    <ellipse cx="105" cy="780" rx="8" ry="4"/>
+    <ellipse cx="105" cy="840" rx="8" ry="4"/>
+    
+    <!-- Leaves -->
+    <g fill="#15803d">
+      <ellipse cx="105" cy="700" rx="80" ry="20" transform="rotate(-30 105 700)"/>
+      <ellipse cx="105" cy="700" rx="80" ry="20" transform="rotate(30 105 700)"/>
+      <ellipse cx="105" cy="700" rx="80" ry="20" transform="rotate(-60 105 700)"/>
+      <ellipse cx="105" cy="700" rx="80" ry="20" transform="rotate(60 105 700)"/>
+      <ellipse cx="105" cy="700" rx="80" ry="20"/>
+    </g>
+  </g>
+
+  <!-- Palm Tree Right Side -->
+  <g fill="#92400e">
+    <!-- Trunk -->
+    <path d="M1820,1080 L1820,750 Q1825,730 1830,750 L1830,1080 Z"/>
+    <ellipse cx="1825" cy="770" rx="8" ry="4"/>
+    <ellipse cx="1825" cy="830" rx="8" ry="4"/>
+    <ellipse cx="1825" cy="890" rx="8" ry="4"/>
+    
+    <!-- Leaves -->
+    <g fill="#15803d">
+      <ellipse cx="1825" cy="750" rx="80" ry="20" transform="rotate(-30 1825 750)"/>
+      <ellipse cx="1825" cy="750" rx="80" ry="20" transform="rotate(30 1825 750)"/>
+      <ellipse cx="1825" cy="750" rx="80" ry="20" transform="rotate(-60 1825 750)"/>
+      <ellipse cx="1825" cy="750" rx="80" ry="20" transform="rotate(60 1825 750)"/>
+      <ellipse cx="1825" cy="750" rx="80" ry="20"/>
+    </g>
+  </g>
+
+  <!-- Beach Details - Shells and Starfish (subtle) -->
+  <g fill="#d97706" opacity="0.3">
+    <ellipse cx="300" cy="900" rx="12" ry="15" transform="rotate(20 300 900)"/>
+    <ellipse cx="1500" cy="950" rx="12" ry="15" transform="rotate(-30 1500 950)"/>
+    <polygon points="600,1000 610,1010 620,1005 615,1020 625,1030 605,1030 600,1045 595,1030 575,1030 585,1020 580,1005 590,1010" fill="#f97316"/>
+  </g>
+</svg>

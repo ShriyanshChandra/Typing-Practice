@@ -1,0 +1,57 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Monochromatic Theme Gradient -->
+    <linearGradient id="themeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a4d2e"/> <!-- Deep Forest Green -->
+      <stop offset="100%" stop-color="#2d5a3d"/> <!-- Surface Forest Green -->
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1920" height="1080" fill="url(#themeGradient)"/>
+
+  <!-- Layer 1: Background Trees (Faded/Mist) -->
+  <g fill="#4a7c59" opacity="0.4">
+      <!-- Detailed jagged pine silhouettes -->
+      <path d="M100,1080 L100,800 L80,820 L90,750 L75,770 L85,700 L100,650 L115,700 L125,770 L110,750 L120,820 L100,800 Z" />
+      <path d="M300,1080 L300,850 L280,870 L290,800 L275,820 L285,750 L300,700 L315,750 L325,820 L310,800 L320,870 L300,850 Z" />
+      <path d="M600,1080 L600,750 L570,780 L585,700 L565,720 L580,650 L600,600 L620,650 L635,720 L615,700 L630,780 L600,750 Z" />
+      <path d="M900,1080 L900,820 L880,840 L890,770 L875,790 L885,720 L900,670 L915,720 L925,790 L910,770 L920,840 L900,820 Z" />
+      <path d="M1300,1080 L1300,780 L1270,810 L1285,730 L1265,750 L1280,680 L1300,630 L1320,680 L1335,750 L1315,730 L1330,810 L1300,780 Z" />
+      <path d="M1700,1080 L1700,840 L1680,860 L1690,790 L1675,810 L1685,740 L1700,690 L1715,740 L1725,810 L1710,790 L1720,860 L1700,840 Z" />
+      <!-- Filler undulating hill -->
+      <path d="M0,1080 L0,900 C300,850 600,950 900,900 C1200,850 1500,920 1920,880 V1080 Z" />
+  </g>
+
+  <!-- Layer 2: Midground Trees (Theme Key Color) -->
+  <g fill="#2d5a3d" opacity="0.7">
+       <!-- Rounder Deciduous/Bushy style mixed in -->
+       <path d="M-50,1080 V950 Q0,850 50,950 T150,950 V1080 Z" />
+       
+       <!-- Jagged Pine -->
+       <path d="M450,1080 L450,880 L430,900 L440,840 L425,860 L435,800 L450,750 L465,800 L475,860 L460,840 L470,900 L450,880 Z" />
+       
+       <path d="M750,1080 L750,920 L730,940 L740,880 L725,900 L735,840 L750,790 L765,840 L775,900 L760,880 L770,940 L750,920 Z" />
+
+       <!-- Bushy Group -->
+       <path d="M1000,1080 V980 Q1050,900 1100,980 Q1150,900 1200,980 V1080 Z" />
+
+       <path d="M1500,1080 L1500,850 L1470,880 L1485,800 L1465,820 L1480,750 L1500,700 L1520,750 L1535,820 L1515,800 L1530,880 L1500,850 Z" />
+       
+       <!-- Rolling Hill -->
+       <path d="M0,1080 L0,980 C400,950 800,1000 1200,950 C1600,900 1920,980 1920,950 V1080 Z" />
+  </g>
+
+  <!-- Layer 3: Foreground (Deepest Green - Subtle framing) -->
+  <g fill="#1a4d2e" opacity="0.9">
+       <!-- Large Detailed Pine Left -->
+       <path d="M150,1080 L150,900 L110,920 L130,820 L100,840 L120,740 L150,650 L180,740 L200,840 L170,820 L190,920 L150,900 Z" />
+       
+       <!-- Large Deciduous Right -->
+       <path d="M1750,1080 V950 Q1650,850 1750,750 Q1850,850 1750,950 V1080 Z" />
+       <path d="M1850,1080 V1000 Q1800,950 1850,900 Q1900,950 1850,1000 V1080 Z" />
+       
+       <!-- Bottom vegetation -->
+       <path d="M0,1080 L0,1020 C500,1000 1000,1050 1920,1020 V1080 Z" />
+  </g>
+</svg>

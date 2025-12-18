@@ -17,7 +17,8 @@ export const themes = {
             "--finger-middle": "#eab308", // Yellow 500
             "--finger-index-left": "#22c55e", // Green 500
             "--finger-index-right": "#3b82f6", // Blue 500 (Distinct from Left)
-        }
+        },
+        backgroundImage: "url('/neon_horizon_background.png')"
     },
     matcha: {
         name: "Matcha Zen",
@@ -62,21 +63,21 @@ export const themes = {
     coffee: {
         name: "Coffee House",
         colors: {
-            "--bg-color": "#fff7ed", // Orange 50
-            "--surface-color": "#ffedd5", // Orange 100
-            "--text-primary": "#451a03", // Amber 950
-            "--text-secondary": "#92400e", // Amber 800
-            "--accent-color": "#d97706", // Amber 600
-            "--error-color": "#dc2626", // Red 600
-            "--success-color": "#16a34a", // Green 600
-            "--key-bg": "#fed7aa", // Orange 200
-            "--key-active-bg": "#d97706", // Amber 600
-            "--key-text": "#451a03", // Amber 950
-            "--finger-pinky": "#7f1d1d", // Red 900
-            "--finger-ring": "#c2410c", // Orange 700
-            "--finger-middle": "#d97706", // Amber 600
-            "--finger-index-left": "#854d0e", // Yellow 800
-            "--finger-index-right": "#a16207", // Yellow 700 (Distinct shade)
+            "--bg-color": "#3e2723", // Deep Coffee Brown
+            "--surface-color": "#4e342e", // Rich Espresso
+            "--text-primary": "#efebe9", // Cream
+            "--text-secondary": "#bcaaa4", // Light Tan
+            "--accent-color": "#8d6e63", // Medium Roast
+            "--error-color": "#d32f2f", // Coffee Cherry Red
+            "--success-color": "#7cb342", // Coffee Plant Green
+            "--key-bg": "#5d4037", // Dark Roast
+            "--key-active-bg": "#8d6e63", // Medium Roast
+            "--key-text": "#efebe9", // Cream
+            "--finger-pinky": "#6d4c41", // Chocolate Brown
+            "--finger-ring": "#795548", // Caramel Brown
+            "--finger-middle": "#8d6e63", // Medium Roast
+            "--finger-index-left": "#a1887f", // Latte Tan
+            "--finger-index-right": "#bcaaa4", // Light Tan (Distinct)
         }
     },
     beach: {
@@ -98,5 +99,26 @@ export const themes = {
             "--finger-index-left": "#0ea5e9", // Ocean Blue
             "--finger-index-right": "#06b6d4", // Cyan 500 (Distinct)
         }
+    },
+    forest: {
+        name: "Forest Retreat",
+        colors: {
+            "--bg-color": "#1a4d2e", // Deep Forest Green
+            "--surface-color": "#2d5a3d", // Forest Green
+            "--text-primary": "#d4e8e0", // Soft Mint
+            "--text-secondary": "#a8d5a0", // Light Sage
+            "--accent-color": "#86b38f", // Sage Green
+            "--error-color": "#ff6b6b", // Soft Red
+            "--success-color": "#5f9a6d", // Forest Success
+            "--key-bg": "#4a7c59", // Medium Forest
+            "--key-active-bg": "#86b38f", // Sage Green
+            "--key-text": "#d4e8e0", // Soft Mint
+            "--finger-pinky": "#ff8a80", // Soft Berry
+            "--finger-ring": "#ffb74d", // Autumn Leaf
+            "--finger-middle": "#ffcc80", // Golden Leaf
+            "--finger-index-left": "#81c784", // Fresh Leaf
+            "--finger-index-right": "#4db6ac", // Teal (Distinct)
+        },
+        backgroundImage: "url('/forest_mono_background.png')"
     }
 };

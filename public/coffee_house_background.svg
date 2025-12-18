@@ -1,0 +1,66 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="coffeeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffedd5"/> <!-- Orange 100 -->
+      <stop offset="100%" stop-color="#fff7ed"/> <!-- Orange 50 -->
+    </linearGradient>
+    
+    <!-- Coffee steam effect -->
+    <path id="steam" d="M0,0 Q5,-10 10,0 T20,0" stroke="#92400e" stroke-width="2" fill="none" opacity="0.3"/>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1920" height="1080" fill="url(#coffeeGradient)"/>
+
+  <!-- Coffee Bean Pattern (Scattered) -->
+  <g fill="#92400e" opacity="0.1">
+    <!-- Left side beans -->
+    <ellipse cx="100" cy="200" rx="15" ry="25" transform="rotate(30 100 200)"/>
+    <path d="M100,190 Q100,200 100,210" stroke="#92400e" stroke-width="2" fill="none"/>
+    
+    <ellipse cx="200" cy="400" rx="15" ry="25" transform="rotate(-20 200 400)"/>
+    <path d="M200,390 Q200,400 200,410" stroke="#92400e" stroke-width="2" fill="none"/>
+    
+    <ellipse cx="150" cy="600" rx="15" ry="25" transform="rotate(45 150 600)"/>
+    <path d="M150,590 Q150,600 150,610" stroke="#92400e" stroke-width="2" fill="none"/>
+    
+    <!-- Right side beans -->
+    <ellipse cx="1800" cy="250" rx="15" ry="25" transform="rotate(-30 1800 250)"/>
+    <path d="M1800,240 Q1800,250 1800,260" stroke="#92400e" stroke-width="2" fill="none"/>
+    
+    <ellipse cx="1700" cy="500" rx="15" ry="25" transform="rotate(20 1700 500)"/>
+    <path d="M1700,490 Q1700,500 1700,510" stroke="#92400e" stroke-width="2" fill="none"/>
+    
+    <ellipse cx="1850" cy="700" rx="15" ry="25" transform="rotate(-45 1850 700)"/>
+    <path d="M1850,690 Q1850,700 1850,710" stroke="#92400e" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- Window Light Effect (Warm Glow) -->
+  <g opacity="0.15">
+    <rect x="1400" y="100" width="400" height="600" fill="url(#coffeeGradient)" opacity="0.5"/>
+    <rect x="1410" y="110" width="180" height="280" fill="#d97706"/>
+    <rect x="1610" y="110" width="180" height="280" fill="#d97706"/>
+    <rect x="1410" y="410" width="180" height="280" fill="#d97706"/>
+    <rect x="1610" y="410" width="180" height="280" fill="#d97706"/>
+  </g>
+
+  <!-- Coffee Cup Silhouette (Center Background) -->
+  <g fill="#fed7aa" opacity="0.3">
+    <ellipse cx="960" cy="850" rx="120" ry="30"/> <!-- Saucer -->
+    <path d="M860,850 L860,650 Q860,600 910,600 L1010,600 Q1060,600 1060,650 L1060,850 Z" fill="#fed7aa"/>
+    <ellipse cx="960" cy="650" rx="100" ry="20" fill="#d97706" opacity="0.4"/> <!-- Coffee surface -->
+    <!-- Handle -->
+    <path d="M1060,700 Q1130,700 1130,750 Q1130,800 1060,800" stroke="#fed7aa" stroke-width="15" fill="none"/>
+  </g>
+
+  <!-- Steam wisps from cup -->
+  <g opacity="0.2" stroke="#92400e" stroke-width="3" fill="none">
+    <path d="M920,600 Q925,550 920,500 Q915,450 920,400"/>
+    <path d="M960,590 Q965,540 960,490 Q955,440 960,390"/>
+    <path d="M1000,600 Q1005,550 1000,500 Q995,450 1000,400"/>
+  </g>
+
+  <!-- Shelf or Counter at Bottom -->
+  <rect x="0" y="950" width="1920" height="130" fill="#d97706" opacity="0.2"/>
+  <rect x="0" y="950" width="1920" height="10" fill="#92400e" opacity="0.3"/>
+</svg>

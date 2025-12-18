@@ -1,0 +1,59 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="matchaGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#dcfce7"/> <!-- Green 100 -->
+      <stop offset="100%" stop-color="#f0fdf4"/> <!-- Green 50 -->
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%">
+      <stop offset="0%" stop-color="#65a30d" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#65a30d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Sky Background -->
+  <rect width="1920" height="1080" fill="url(#matchaGradient)"/>
+
+  <!-- Sun with glow -->
+  <circle cx="300" cy="200" r="150" fill="url(#sunGlow)"/>
+  <circle cx="300" cy="200" r="60" fill="#65a30d" opacity="0.2"/>
+
+  <!-- Rolling Tea Hills - Background Layer -->
+  <path d="M0,800 Q400,700 800,750 T1600,750 Q1800,700 1920,750 V1080 H0 Z" fill="#bbf7d0" opacity="0.6"/>
+  
+  <!-- Rolling Tea Hills - Mid Layer -->
+  <path d="M0,900 Q300,820 600,870 T1200,870 Q1500,820 1920,870 V1080 H0 Z" fill="#86efac" opacity="0.7"/>
+
+  <!-- Tea Plant Rows (Simple Pattern) -->
+  <g fill="#15803d" opacity="0.15">
+    <rect x="0" y="920" width="1920" height="3"/>
+    <rect x="0" y="940" width="1920" height="3"/>
+    <rect x="0" y="960" width="1920" height="3"/>
+    <rect x="0" y="980" width="1920" height="3"/>
+    <rect x="0" y="1000" width="1920" height="3"/>
+    <rect x="0" y="1020" width="1920" height="3"/>
+  </g>
+
+  <!-- Foreground Hill -->
+  <path d="M0,950 Q480,1020 960,950 T1920,950 V1080 H0 Z" fill="#bbf7d0"/>
+
+  <!-- Bamboo Silhouettes on Sides -->
+  <g fill="#15803d" opacity="0.3">
+    <!-- Left bamboo stalks -->
+    <rect x="50" y="600" width="8" height="480" rx="4"/>
+    <rect x="80" y="650" width="8" height="430" rx="4"/>
+    <rect x="110" y="580" width="8" height="500" rx="4"/>
+    
+    <!-- Right bamboo stalks -->
+    <rect x="1862" y="620" width="8" height="460" rx="4"/>
+    <rect x="1832" y="670" width="8" height="410" rx="4"/>
+    <rect x="1802" y="600" width="8" height="480" rx="4"/>
+  </g>
+
+  <!-- Bamboo Leaves (Simple) -->
+  <g fill="#15803d" opacity="0.25">
+    <ellipse cx="54" cy="600" rx="30" ry="8" transform="rotate(-20 54 600)"/>
+    <ellipse cx="84" cy="650" rx="30" ry="8" transform="rotate(15 84 650)"/>
+    <ellipse cx="1866" cy="620" rx="30" ry="8" transform="rotate(20 1866 620)"/>
+    <ellipse cx="1836" cy="670" rx="30" ry="8" transform="rotate(-15 1836 670)"/>
+  </g>
+</svg>
