@@ -12,11 +12,11 @@ export const themes = {
             "--key-bg": "#27272a", // Zinc 800
             "--key-active-bg": "#a855f7", // Purple 500
             "--key-text": "#f4f4f5", // Zinc 100
-            "--finger-pinky": "#ef4444", // Red 500
-            "--finger-ring": "#f97316", // Orange 500
-            "--finger-middle": "#eab308", // Yellow 500
-            "--finger-index-left": "#22c55e", // Green 500
-            "--finger-index-right": "#3b82f6", // Blue 500 (Distinct from Left)
+            "--finger-pinky": "#a21caf", // Fuchsia 700 (Darker)
+            "--finger-ring": "#7e22ce", // Purple 700 (Darker)
+            "--finger-middle": "#6d28d9", // Violet 700 (Darker)
+            "--finger-index-left": "#4338ca", // Indigo 700 (Darker)
+            "--finger-index-right": "#1d4ed8", // Blue 700 (Darker)
         },
         backgroundImage: "url('/neon_horizon_background.png')"
     },
@@ -33,11 +33,11 @@ export const themes = {
             "--key-bg": "#bbf7d0", // Green 200
             "--key-active-bg": "#65a30d", // Lime 600
             "--key-text": "#14532d", // Green 900
-            "--finger-pinky": "#f87171", // Red 400
-            "--finger-ring": "#fb923c", // Orange 400
-            "--finger-middle": "#facc15", // Yellow 400
+            "--finger-pinky": "#15803d", // Green 700 (Dark Outer)
+            "--finger-ring": "#16a34a", // Green 600
+            "--finger-middle": "#22c55e", // Green 500
             "--finger-index-left": "#4ade80", // Green 400
-            "--finger-index-right": "#22d3ee", // Cyan 400 (Distinct)
+            "--finger-index-right": "#86efac", // Green 300 (Light Center)
         }
     },
     nordic: {
@@ -53,11 +53,11 @@ export const themes = {
             "--key-bg": "#475569", // Slate 600
             "--key-active-bg": "#38bdf8", // Sky 400
             "--key-text": "#f8fafc", // Slate 50
-            "--finger-pinky": "#f472b6", // Pink 400
-            "--finger-ring": "#818cf8", // Indigo 400
-            "--finger-middle": "#2dd4bf", // Teal 400
-            "--finger-index-left": "#38bdf8", // Sky 400
-            "--finger-index-right": "#60a5fa", // Blue 400 (Distinct)
+            "--finger-pinky": "#cbd5e1", // Slate 300 (Reversed: Light Outer)
+            "--finger-ring": "#94a3b8", // Slate 400
+            "--finger-middle": "#64748b", // Slate 500
+            "--finger-index-left": "#4f5f76ff", // Slate 600
+            "--finger-index-right": "#3f5068ff", // Slate 700 (Reversed: Dark Center)
         }
     },
     coffee: {
@@ -73,11 +73,11 @@ export const themes = {
             "--key-bg": "#5d4037", // Dark Roast
             "--key-active-bg": "#8d6e63", // Medium Roast
             "--key-text": "#efebe9", // Cream
-            "--finger-pinky": "#6d4c41", // Chocolate Brown
-            "--finger-ring": "#795548", // Caramel Brown
-            "--finger-middle": "#8d6e63", // Medium Roast
-            "--finger-index-left": "#a1887f", // Latte Tan
-            "--finger-index-right": "#bcaaa4", // Light Tan (Distinct)
+            "--finger-pinky": "#bcaaa4", // Light Tan (Lightest Outer)
+            "--finger-ring": "#8d6e63", // Medium Roast
+            "--finger-middle": "#7a5549ff", // Chocolate
+            "--finger-index-left": "#69483eff", // Dark Roast (Dark Inner, distinct from bg)
+            "--finger-index-right": "#5c3d36ff", // Rich Espresso (Slightly darker, still distinct)
         }
     },
     beach: {
@@ -93,11 +93,11 @@ export const themes = {
             "--key-bg": "#e6dbac", // Custom Sand
             "--key-active-bg": "#3b82f6", // Water Blue (Blue 500)
             "--key-text": "#451a03", // Amber 950
-            "--finger-pinky": "#f87171", // Sunset Red
-            "--finger-ring": "#fb923c", // Sunset Orange
-            "--finger-middle": "#facc15", // Sun Yellow
-            "--finger-index-left": "#0ea5e9", // Ocean Blue
-            "--finger-index-right": "#06b6d4", // Cyan 500 (Distinct)
+            "--finger-pinky": "#f59e0b", // Amber 500
+            "--finger-ring": "#fbbf24", // Amber 400
+            "--finger-middle": "#fad047ff", // Amber 300
+            "--finger-index-left": "#f8db65ff", // Amber 200
+            "--finger-index-right": "#fde68a", // Amber 600 (Darkened for contrast)
         }
     },
     forest: {
@@ -113,11 +113,11 @@ export const themes = {
             "--key-bg": "#4a7c59", // Medium Forest
             "--key-active-bg": "#86b38f", // Sage Green
             "--key-text": "#d4e8e0", // Soft Mint
-            "--finger-pinky": "#ff8a80", // Soft Berry
-            "--finger-ring": "#ffb74d", // Autumn Leaf
-            "--finger-middle": "#ffcc80", // Golden Leaf
-            "--finger-index-left": "#81c784", // Fresh Leaf
-            "--finger-index-right": "#4db6ac", // Teal (Distinct)
+            "--finger-pinky": "#81c784", // Light Green
+            "--finger-ring": "#66bb6a", // Medium Green
+            "--finger-middle": "#4caf50", // Green
+            "--finger-index-left": "#43a047", // Darker Green
+            "--finger-index-right": "#2e7d32", // Forest Green
         },
         backgroundImage: "url('/forest_mono_background.png')"
     }

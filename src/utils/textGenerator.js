@@ -3,7 +3,21 @@ const SHORT_WORDS = [
     "for", "not", "on", "with", "he", "as", "you", "do", "at", "this",
     "but", "his", "by", "from", "they", "we", "say", "her", "she", "or",
     "an", "will", "my", "one", "all", "would", "there", "their", "what",
-    "so", "up", "out", "if", "about", "who", "get", "which", "go", "me"
+    "so", "up", "out", "if", "about", "who", "get", "which", "go", "me",
+    "when", "make", "can", "like", "time", "no", "just", "him", "know", "take",
+    "into", "year", "your", "good", "some", "could", "them", "see", "other",
+    "than", "then", "now", "look", "only", "come", "its", "over", "also",
+    "back", "use", "two", "how", "our", "work", "first", "well", "way",
+    "even", "new", "want", "any", "give", "day", "most", "us", "top",
+    "ask", "tell", "seem", "feel", "try", "call", "last", "long", "own", "old",
+    "big", "high", "next", "few", "same", "able", "over", "once", "very",
+    "too", "move", "live", "stay", "mind", "head", "read", "word", "side",
+    "run", "pay", "meet", "set", "turn", "keep", "hand", "play", "lot", "let",
+    "put", "cut", "end", "low", "far", "air", "law", "car", "city", "name",
+    "line", "real", "best", "girl", "guy", "show", "life", "book", "eye",
+    "room", "area", "mark", "map", "food", "bird", "sun", "moon", "star",
+    "fish", "tree", "rock", "fire", "wind", "rain", "snow", "grow", "form",
+    "land", "dog", "cat", "cow", "pig", "box", "hat", "door", "red", "blue"
 ];
 
 const LONG_WORDS = [
@@ -11,7 +25,20 @@ const LONG_WORDS = [
     "something", "possible", "control", "problem", "knowledge", "language",
     "business", "computer", "learning", "experience", "building", "development",
     "following", "understand", "consider", "education", "information", "community",
-    "necessary", "structure", "variable", "function", "keyboard", "challenge"
+    "necessary", "structure", "variable", "function", "keyboard", "challenge",
+    "people", "because", "think", "after", "person", "thing", "world", "place",
+    "woman", "child", "point", "government", "company", "number", "group", "great",
+    "little", "right", "small", "large", "early", "young", "public", "beneath",
+    "under", "above", "through", "while", "where", "never", "always", "often",
+    "maybe", "perhaps", "suddenly", "actually", "really", "rather", "almost", "enough",
+    "happen", "carry", "start", "begin", "finish", "friend", "family", "change",
+    "believe", "break", "stand", "learn", "study", "write", "speak", "sound", "light",
+    "water", "house", "story", "issue", "money", "month", "state", "night", "power",
+    "service", "system", "school", "music", "history", "minute", "second", "before",
+    "around", "minute", "result", "research", "design", "process", "nature", "period",
+    "policy", "series", "market", "sense", "nation", "action", "health", "effort",
+    "model", "season", "visual", "source", "create", "strong", "simple", "center",
+    "visual", "report", "better", "reason", "return", "figure", "member", "office"
 ];
 
 const PUNCTUATION = [".", ",", "!", "?", ";", ":", "-", '"', "'", "(", ")"];
@@ -36,18 +63,11 @@ const filterWords = (words, allowedChars) => {
 };
 
 export const generateText = (wordCount = 25, settings = {}) => {
-    // If first arg is object (legacy call protection), handle it? 
-    // Actually hook calls it as generateText(settings.wordCount, settings) -- wait, checks hook.
-
     // 1. Build Allowed Chars String
     let allowedChars = "";
     const keys = settings.keys || {};
 
     if (keys.all) {
-        // If all is true, effectively all letters are allowed.
-        // But we still respect specific flags? 
-        // "All Keys" usually means all letters + some punctuation maybe.
-        // Let's assume standard behavior: all letters allowed.
         allowedChars += "abcdefghijklmnopqrstuvwxyz";
     } else {
         if (keys.topRow) allowedChars += KEYS.topRow;
@@ -57,19 +77,12 @@ export const generateText = (wordCount = 25, settings = {}) => {
     }
 
     // 2. Add extras
-    // Note: These might be additive even if "All Keys" is checked
     if (keys.coding) allowedChars += KEYS.coding;
-    // numbers toggle was removed in new UI but logic might drift.
-    // let's rely on 'coding' or specific rows.
-    // wait, user removed "Numbers" specific toggle, replaced by checkbox list? Yes.
 
     // 3. Fallback if empty to "all" to prevent crash
     if (allowedChars.length === 0) allowedChars = "abcdefghijklmnopqrstuvwxyz";
 
     // 4. Generate filtered list
-    // If allowedChars is very restrictive (e.g. just "a"), filtering WORDS might yield nothing.
-    // In that case, we should generate random strings from allowedChars.
-
     let validShortWords = filterWords(SHORT_WORDS, allowedChars);
     let validLongWords = filterWords(LONG_WORDS, allowedChars);
     const totalValidWords = validShortWords.length + validLongWords.length;
@@ -81,12 +94,16 @@ export const generateText = (wordCount = 25, settings = {}) => {
     const targetCount = typeof wordCount === 'number' ? wordCount : 25;
     const wordCounts = {};
 
+    // Remove duplicates from lists to ensure cleaner pools
+    validShortWords = [...new Set(validShortWords)];
+    validLongWords = [...new Set(validLongWords)];
+
     while (count < targetCount) {
         let word;
         let attempts = 0;
-        const maxAttempts = 20; // Safety break to prevent infinite loops if pool is small
+        const maxAttempts = 50;
 
-        // Try to find a word that hasn't been used too much
+        // Try to find a word that hasn't been used
         while (attempts < maxAttempts) {
             attempts++;
 
@@ -98,9 +115,8 @@ export const generateText = (wordCount = 25, settings = {}) => {
                     word += allowedChars[Math.floor(Math.random() * allowedChars.length)];
                 }
             } else {
-                // Selection logic: 25% chance for long word, 75% for short
-                // But ensure we actually possess words in that category
-                const wantLong = Math.random() < 0.25;
+                // Selection logic: 30% chance for long word, 70% for short (slightly increased long probability)
+                const wantLong = Math.random() < 0.30;
                 let pool = [];
 
                 if (wantLong && validLongWords.length > 0) {
@@ -114,33 +130,42 @@ export const generateText = (wordCount = 25, settings = {}) => {
                 if (pool.length > 0) {
                     word = pool[Math.floor(Math.random() * pool.length)];
                 } else {
-                    // Disaster fallback (should be covered by useRandomStrings but strictly safe)
                     word = "the";
                 }
             }
 
             const currentCount = wordCounts[word] || 0;
-            // Allow if used less than 2 times
-            if (currentCount < 2) break;
-            // Rarely allow a 3rd time (10% chance)
-            if (currentCount === 2 && Math.random() < 0.1) break;
 
-            // If we reached here, we try again to find a different word
+            // Stricter repetition logic
+            if (totalValidWords > targetCount + 10) {
+                // If we have plenty of words, strictly enforce NO repetition
+                if (currentCount === 0) break;
+            } else if (totalValidWords > targetCount) {
+                // If we have just enough, try to avoid repetition but allow if stuck
+                if (currentCount === 0) break;
+                // If we've tried many times and still stuck, maybe allow 1 rep
+                if (attempts > 30 && currentCount < 2) break;
+            } else {
+                // Pool is smaller than target count, we MUST repeat
+                if (currentCount < 2) break; // Try to keep to 1
+                if (currentCount < 3 && attempts > 10) break; // Allow 2
+                if (attempts > 20) break; // Give up and take whatever
+            }
         }
 
         // Track usage
         wordCounts[word] = (wordCounts[word] || 0) + 1;
 
         // Modifiers
-        if (keys.capitalize && Math.random() > 0.7) {
+        if (keys.capitalize && Math.random() > 0.8) { // Reduced cap freq slightly
             word = word.charAt(0).toUpperCase() + word.slice(1);
         }
 
-        if (keys.basicPunctuation && Math.random() > 0.8) {
+        if (keys.basicPunctuation && Math.random() > 0.85) {
             word += KEYS.basicPunctuation[Math.floor(Math.random() * KEYS.basicPunctuation.length)];
         }
 
-        if (keys.advancedPunctuation && Math.random() > 0.8) {
+        if (keys.advancedPunctuation && Math.random() > 0.85) {
             word += KEYS.advancedPunctuation[Math.floor(Math.random() * KEYS.advancedPunctuation.length)];
         }
 

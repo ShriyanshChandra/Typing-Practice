@@ -15,8 +15,8 @@ const VirtualKeyboard = ({ activeKey, pressedKey, isInteractive = false, selecte
         if (!key) return 'transparent';
         const k = key.toLowerCase();
 
-        // Left Pinky
-        if (['1', 'q', 'a', 'z', '`'].includes(k)) return 'var(--finger-pinky)';
+        // Left Pinky (including Tab, CapsLock, Left Shift)
+        if (['1', 'q', 'a', 'z', '`', 'tab', 'capslock', 'shift'].includes(k)) return 'var(--finger-pinky)';
         // Left Ring
         if (['2', 'w', 's', 'x'].includes(k)) return 'var(--finger-ring)';
         // Left Middle
@@ -30,8 +30,8 @@ const VirtualKeyboard = ({ activeKey, pressedKey, isInteractive = false, selecte
         if (['8', 'i', 'k', ','].includes(k)) return 'var(--finger-middle)';
         // Right Ring
         if (['9', 'o', 'l', '.'].includes(k)) return 'var(--finger-ring)';
-        // Right Pinky
-        if (['0', '-', '=', 'p', '[', ']', '\\', ';', "'", '/', 'backspace', 'enter', 'shift'].includes(k)) return 'var(--finger-pinky)';
+        // Right Pinky (including Backspace, Enter, and other right-side special keys)
+        if (['0', '-', '=', 'p', '[', ']', '\\', ';', "'", '/', 'backspace', 'enter'].includes(k)) return 'var(--finger-pinky)';
 
         return 'transparent';
     };
@@ -111,7 +111,8 @@ const VirtualKeyboard = ({ activeKey, pressedKey, isInteractive = false, selecte
                         const clickable = isInteractive && !isSpecial;
 
                         // Finger Guide Color
-                        const fingerColor = showFingerGuides && !isSpecial && keyLabel !== 'Space' ? getFingerColor(keyLabel) : 'transparent';
+                        // Removed !isSpecial check so modifiers get colored
+                        const fingerColor = showFingerGuides && keyLabel !== 'Space' ? getFingerColor(keyLabel) : 'transparent';
 
 
                         return (
@@ -125,14 +126,25 @@ const VirtualKeyboard = ({ activeKey, pressedKey, isInteractive = false, selecte
                                     alignItems: 'center',
                                     justifyContent: 'center',
                                     borderRadius: '0.5rem',
-                                    background: active || selected ? 'var(--accent-color)' : (pressed ? 'var(--key-text)' : 'var(--key-bg)'),
-                                    color: active || selected ? 'var(--bg-color)' : (pressed ? 'var(--bg-color)' : 'var(--key-text)'),
+                                    background: active || selected
+                                        ? 'var(--accent-color)'
+                                        : (pressed
+                                            ? 'var(--key-text)'
+                                            : (showFingerGuides && keyLabel !== 'Space'
+                                                ? fingerColor
+                                                : 'var(--key-bg)')),
+                                    color: active || selected
+                                        ? 'var(--bg-color)'
+                                        : (pressed
+                                            ? 'var(--bg-color)'
+                                            : 'var(--key-text)'),
                                     fontWeight: 'bold',
                                     fontSize: '0.9rem',
                                     transition: 'all 0.1s ease',
                                     boxShadow: active || pressed || selected ? '0 0 10px var(--key-active-bg)' : 'none',
                                     border: (active || selected) ? '2px solid var(--key-active-bg)' : '1px solid transparent',
-                                    borderBottom: (showFingerGuides && !isSpecial && keyLabel !== 'Space') ? `4px solid ${fingerColor}` : ((active || selected) ? '2px solid var(--key-active-bg)' : '1px solid transparent'),
+                                    // Removed borderBottom since we are using background color now
+                                    borderBottom: (active || selected) ? '2px solid var(--key-active-bg)' : '1px solid transparent',
                                     cursor: clickable ? 'pointer' : 'default',
                                     opacity: (isInteractive && isSpecial) ? 0.5 : 1
                                 }}
