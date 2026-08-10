@@ -36,7 +36,6 @@ export const useTypingEngine = (settings = {}) => {
     const [startTime, setStartTime] = useState(null);
     const [wpm, setWpm] = useState(0);
     const [accuracy, setAccuracy] = useState(null);
-    const [totalKeystrokes, setTotalKeystrokes] = useState(0);
     const [lessonErrorCount, setLessonErrorCount] = useState(0); // Errors in current lesson only
     const [lastPressedKey, setLastPressedKey] = useState(null);
 
@@ -62,7 +61,6 @@ export const useTypingEngine = (settings = {}) => {
         setStartTime(null);
         setWpm(0);
         setAccuracy(null);
-        setTotalKeystrokes(0);
         setLessonErrorCount(0);
         setLastPressedKey(null);
         setHistoryTypedChars(0);
@@ -71,7 +69,10 @@ export const useTypingEngine = (settings = {}) => {
 
     // Initialize on mount
     useEffect(() => {
-        reset();
+        const timer = setTimeout(() => {
+            reset();
+        }, 0);
+        return () => clearTimeout(timer);
     }, [reset]);
 
     const handleKeyPress = useCallback((key) => {
@@ -82,8 +83,6 @@ export const useTypingEngine = (settings = {}) => {
             setStartTime(Date.now());
         }
 
-        setTotalKeystrokes(prev => prev + 1);
-
         setLastPressedKey(key);
         if (settings.sound) playClickSound();
 
@@ -93,7 +92,6 @@ export const useTypingEngine = (settings = {}) => {
 
         // Calculate stats on every keypress
         const now = Date.now();
-        const start = startTime || now;
 
         if (key === targetChar) {
             // Correct
