@@ -55,7 +55,7 @@ const TypingArea = ({ text, cursor, errors, onKeyPress }) => {
                     backgroundColor = 'var(--accent-color)';
                     color = 'var(--bg-color)'; // Contrast text for block cursor
                 } else if (isPast) {
-                    if (errors[index]) {
+                    if (isError) {
                         color = 'var(--error-color)';
                     } else {
                         color = 'var(--success-color)'; // Correct typed text (green)

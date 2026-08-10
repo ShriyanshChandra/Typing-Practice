@@ -25,7 +25,6 @@ function App() {
         custom: false
       },
       customKeys: [],
-      wordCount: 25,
       showFingerGuides: false
     };
 
@@ -52,7 +51,7 @@ function App() {
 
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
-  const { text, cursor, errors, wpm, accuracy, lastPressedKey, reset, handleKeyPress } = useTypingEngine(settings);
+  const { text, cursor, errors, wpm, accuracy, lastPressedKey, handleKeyPress } = useTypingEngine(settings);
   const [currentTheme, setCurrentTheme] = useState(() => {
     const saved = localStorage.getItem('typing_theme');
     return saved || 'neon';

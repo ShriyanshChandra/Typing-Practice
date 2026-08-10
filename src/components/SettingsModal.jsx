@@ -5,13 +5,6 @@ import VirtualKeyboard from './VirtualKeyboard';
 const SettingsModal = ({ isOpen, onClose, settings, onSettingsChange }) => {
     if (!isOpen) return null;
 
-    const handleKeysChange = (key, value) => {
-        onSettingsChange({
-            ...settings,
-            keys: { ...settings.keys, [key]: value }
-        });
-    };
-
     const handleCheckboxChange = (key) => {
         // Logic: If 'all' is checked, uncheck others? Or just let them coexist?
         // User request seems to imply radio-like behavior for "All Keys" vs others?
